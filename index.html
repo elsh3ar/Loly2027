@@ -45,6 +45,7 @@ button{font:inherit;cursor:pointer;border:0;border-radius:30px;background:#f5e6c
 #bars{position:absolute;top:10px;left:8px;right:8px;display:flex;gap:4px;z-index:2}
 #bars i{flex:1;height:3px;background:#8886}#bars i.on{background:#fff}
 #mute{position:absolute;bottom:12px;left:12px;z-index:9;padding:4px 12px;display:none}
+.nav{display:flex;gap:14px;direction:ltr;flex:none}
 </style></head><body>
 <div id="app">
 <canvas id="snow"></canvas>
@@ -53,18 +54,19 @@ button{font:inherit;cursor:pointer;border:0;border-radius:30px;background:#f5e6c
   <div class="paper" id="gate"><div class="year">2027</div><div class="heart">♡</div><div class="en">happy new year</div><p>كل اللي بينا السنة دي هنا</p>
   <input id="pass" type="password" inputmode="numeric" placeholder="Password" maxlength="4"></div>
 </section>
-<section><div class="paper" id="letter"><div class="en">my fav person</div></div><button class="next">next</button></section>
+<section><div class="paper" id="letter"><div class="en">my fav person</div></div><div class="nav"><button class="back">back</button><button class="next">next</button></div></section>
 <section><h2>زينتي شجرتنا</h2><p>كل اللي بينا السنة دي هنا</p>
+  <p style="font-size:22px;color:#ffd9e2">دوسي ع كل قلب يحبيبي ♥️</p>
   <div class="tree" id="tree"><svg viewBox="0 0 260 360"><path fill="#1f7a44" d="M130 35 185 120H160L215 200H185L245 290H15L75 200H45L100 120H75Z"/><path fill="#e3b83f" d="M130 8l7 17 18 1-14 12 5 18-16-10-16 10 5-18-14-12 18-1Z"/><path fill="#b0183c" d="M85 295h90v62H85z"/><path fill="#e3b83f" d="M124 295h12v62h-12z"/></svg></div>
-  <button class="next">next</button></section>
-<section><h2>لحظاتنا</h2><div id="stack"></div><button class="next">next</button></section>
-<section><h2>بقالنا سوا</h2><div id="count"></div><p>وكل ثانية بحسك أقرب ليا أكتر</p><button class="next">next</button></section>
+  <div class="nav"><button class="back">back</button><button class="next">next</button></div></section>
+<section><h2>لحظاتنا</h2><div id="stack"></div><div class="nav"><button class="back">back</button><button class="next">next</button></div></section>
+<section><h2>بقالنا سوا</h2><div id="count"></div><p>وكل ثانية بحسك أقرب ليا أكتر</p><div class="nav"><button class="back">back</button><button class="next">next</button></div></section>
 <section><h2>تواريخ مش هتنسيها</h2>
   <div class="paper date">اول يوم اتقابلنا فيه<b>١٥ أكتوبر ٢٠٢٥</b></div>
   <div class="paper date">اول يوم خرجنا فيه<b>٢٢ أكتوبر ٢٠٢٥</b></div>
   <div class="paper date">اول يوم جبتلك ورد<b>١ يناير ٢٠٢٦</b></div>
-  <button class="next">next</button></section>
-<section><div class="tags"><div class="tag">يا رب كل السنين سوا</div><div class="tag">⭐<br>مبسوط بوجودك</div><div class="tag en">love you all</div><div class="tag en">merry christmas</div></div><button id="go">story</button><div class="en" id="sign" style="color:#d9b343;font-size:20px"></div></section>
+  <div class="nav"><button class="back">back</button><button class="next">next</button></div></section>
+<section><div class="tags"><div class="tag">يا رب كل السنين سوا</div><div class="tag">⭐<br>مبسوط بوجودك</div><div class="tag en">love you all</div><div class="tag en">merry christmas</div></div><button id="go">story</button><div class="nav"><button class="back">back</button></div><div class="en" id="sign" style="color:#d9b343;font-size:20px"></div></section>
 <div class="modal" id="view"><button class="x">✕</button><div class="polaroid" id="big"></div></div>
 <div class="modal" id="story"><div id="bars"></div><button class="x">✕</button><div class="ph" id="slide"></div><div id="cap"></div></div>
 <button id="mute">🔊</button>
@@ -73,7 +75,7 @@ button{font:inherit;cursor:pointer;border:0;border-radius:30px;background:#f5e6c
 // ===== عدّل من هنا =====
 const PASSWORD="2110";
 const START=new Date(2025,9,21,2,0,0); // الشهر بيبدأ من 0
-const SIGN=""; // توقيعك أو اليوزر
+const SIGN="Toty♥️"; // توقيعك أو اليوزر
 const CAPTIONS=["اول مرة جبتلك ورد","اول خروجة سوا","ضحكتك اللي بتنسيني كل حاجة","يوم الشتا ده","قهوتنا","صورة مش بتتنسي","بداية الحكاية كلها","احنا سوا"];
 const LETTER=["مش عارف ابدأ منين، بس اللي متأكد منه إن السنة دي كانت احلى بوجودك.","كل يوم معاكي بيعدي أخف وأحلى، وكل ضحكة منك بتفكرني إن الدنيا لسه بخير.","ودي هديتي ليكي: كل اللي بينا السنة دي متجمع هنا. كل سنة وانتي معايا."];
 // =======================
@@ -83,12 +85,14 @@ const photo=i=>`♥<img src="images/${i+1}.jpg" alt="" onerror="this.remove()">`
 const music=new Audio('music.mp3'); music.loop=true;
 function show(n){screens[cur].classList.remove('on');screens[cur=n].classList.add('on');if(n===1&&!typed)type()}
 document.querySelectorAll('.next').forEach(b=>b.onclick=()=>show(cur+1));
+document.querySelectorAll('.back').forEach(b=>b.onclick=()=>{if(cur===1)$('#pass').value='';show(cur-1)});
 $('#pass').oninput=e=>{
   const v=e.target.value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
   if(v.length<4)return;
   if(v===PASSWORD){e.target.blur();music.play().then(()=>$('#mute').style.display='block').catch(()=>{});show(1)}
   else{e.target.value='';const g=$('#gate');g.classList.remove('shake');void g.offsetWidth;g.classList.add('shake')}
 };
+addEventListener('click',()=>{if(cur&&music.paused)music.play().then(()=>$('#mute').style.display='block').catch(()=>{})});
 $('#mute').onclick=()=>{music.muted=!music.muted;$('#mute').textContent=music.muted?'🔇':'🔊'};
 async function type(){typed=true;for(const t of LETTER){const p=$('#letter').appendChild(document.createElement('p'));for(const c of t){p.textContent+=c;await new Promise(r=>setTimeout(r,45))}}}
 [[130,75],[107,128],[153,128],[82,205],[130,188],[178,205],[95,262],[168,262]].forEach(([x,y],i)=>{
