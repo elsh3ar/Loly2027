@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Happy New Year 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:linear-gradient(#5b2a6e,#2a0a1c);display:flex;justify-content:center;font-family:Amiri,serif;color:#f5e6cc;overflow:hidden}
+#app{position:relative;width:min(100%,420px);height:100%;overflow:hidden;border:1px solid #c9a23a55}
+canvas{position:absolute;inset:0;pointer-events:none;z-index:8}
+section{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:safe center;gap:14px;padding:24px;overflow-y:auto;text-align:center}
+section.on{display:flex}
+h1,h2{color:#d9b343;font-size:32px}
+.en{font-family:'Playfair Display',serif;font-style:italic;color:#a3122f;font-size:30px;direction:ltr}
+.paper{background:#f5e6cc;color:#3b2430;width:100%;padding:24px 20px;border-radius:14px;border-top:8px dotted #fff}
+.year{font:italic 700 46px 'Playfair Display',serif;color:#c9a23a}
+.heart{font-size:100px;color:#a3122f;line-height:1.2}
+input{width:100%;padding:12px;margin-top:14px;border:2px solid #c9a23a;border-radius:10px;text-align:center;font-size:20px;direction:ltr}
+.shake{animation:s .4s}@keyframes s{25%{translate:-10px}75%{translate:10px}}
+button{font:inherit;cursor:pointer;border:0;border-radius:30px;background:#f5e6cc;color:#3b2430;padding:6px 34px;font-size:18px}
+.balls{position:absolute;top:0;width:100%;display:flex;justify-content:space-around;direction:ltr}
+.balls i{width:2px;background:#c9a23a;position:relative}
+.balls i::after{content:"";position:absolute;bottom:-18px;left:-9px;width:20px;height:20px;border-radius:50%;background:var(--c)}
+#letter{font-size:20px;line-height:1.9;min-height:330px}#letter p{margin-top:12px}
+.tree{position:relative;width:260px;height:360px;flex:none}
+.tree svg{width:100%;height:100%}
+.orn{position:absolute;width:38px;height:38px;padding:0;translate:-50% -50%;border:2px solid #c9a23a;color:#a3122f;font-size:22px;line-height:1}
+.polaroid{background:#fff;padding:12px 12px 8px;width:260px;color:#3b2430;font-size:19px;rotate:-2deg}
+.ph{position:relative;aspect-ratio:3/4;background:linear-gradient(135deg,#f5e6cc,#e6cfa8);display:flex;align-items:center;justify-content:center;color:#a3122f;font-size:40px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#stack{height:65%;overflow-y:auto;scroll-snap-type:y mandatory;width:100%;flex:none}
+#stack .polaroid{margin:0 auto 30px;scroll-snap-align:center}
+#stack .polaroid:nth-child(even){rotate:2deg}
+#count{display:flex;gap:8px;background:#7a4a24;padding:14px;border-radius:12px;border-top:8px dotted #fff}
+#count div{background:#5a3418;border-radius:8px;width:70px;padding:8px 0}
+#count b{display:block;font-size:30px;color:#e8c45a}
+.date{font-size:17px;text-align:right;padding:12px 18px}.date b{display:block;color:#a3122f;font-size:26px}
+.tags{display:grid;grid-template-columns:1fr 1fr;gap:28px 14px;width:100%}
+.tag{background:#e9d3a8;color:#3b2430;padding:22px 8px;font-size:19px;rotate:-3deg;border-top:3px solid #a3122f;border-radius:14px 14px 4px 4px}
+.tag:nth-child(even){rotate:3deg}
+.modal{position:absolute;inset:0;z-index:10;background:#1a0712f2;display:none;align-items:center;justify-content:center;flex-direction:column}
+.modal.on{display:flex}
+.x{position:absolute;top:28px;left:14px;padding:2px 14px;z-index:2}
+#story .ph{position:absolute;inset:0;aspect-ratio:auto}
+#cap{position:absolute;bottom:0;width:100%;padding:40px 16px 24px;background:linear-gradient(#0000,#000a);text-align:center;font-size:22px}
+#bars{position:absolute;top:10px;left:8px;right:8px;display:flex;gap:4px;z-index:2}
+#bars i{flex:1;height:3px;background:#8886}#bars i.on{background:#fff}
+#mute{position:absolute;bottom:12px;left:12px;z-index:9;padding:4px 12px;display:none}
+</style></head><body>
+<div id="app">
+<canvas id="snow"></canvas>
+<section class="on">
+  <div class="balls"><i style="height:70px;--c:#c0264a"></i><i style="height:40px;--c:#e3b83f"></i><i style="height:60px;--c:#b03060"></i><i style="height:30px;--c:#3fa37a"></i></div>
+  <div class="paper" id="gate"><div class="year">2027</div><div class="heart">♡</div><div class="en">happy new year</div><p>كل اللي بينا السنة دي هنا</p>
+  <input id="pass" type="password" inputmode="numeric" placeholder="Password" maxlength="4"></div>
+</section>
+<section><div class="paper" id="letter"><div class="en">my fav person</div></div><button class="next">next</button></section>
+<section><h2>زينتي شجرتنا</h2><p>كل اللي بينا السنة دي هنا</p>
+  <div class="tree" id="tree"><svg viewBox="0 0 260 360"><path fill="#1f7a44" d="M130 35 185 120H160L215 200H185L245 290H15L75 200H45L100 120H75Z"/><path fill="#e3b83f" d="M130 8l7 17 18 1-14 12 5 18-16-10-16 10 5-18-14-12 18-1Z"/><path fill="#b0183c" d="M85 295h90v62H85z"/><path fill="#e3b83f" d="M124 295h12v62h-12z"/></svg></div>
+  <button class="next">next</button></section>
+<section><h2>لحظاتنا</h2><div id="stack"></div><button class="next">next</button></section>
+<section><h2>بقالنا سوا</h2><div id="count"></div><p>وكل ثانية بحسك أقرب ليا أكتر</p><button class="next">next</button></section>
+<section><h2>تواريخ مش هتنسيها</h2>
+  <div class="paper date">اول يوم اتقابلنا فيه<b>١٥ أكتوبر ٢٠٢٥</b></div>
+  <div class="paper date">اول يوم خرجنا فيه<b>٢٢ أكتوبر ٢٠٢٥</b></div>
+  <div class="paper date">اول يوم جبتلك ورد<b>١ يناير ٢٠٢٦</b></div>
+  <button class="next">next</button></section>
+<section><div class="tags"><div class="tag">يا رب كل السنين سوا</div><div class="tag">⭐<br>مبسوط بوجودك</div><div class="tag en">love you all</div><div class="tag en">merry christmas</div></div><button id="go">story</button><div class="en" id="sign" style="color:#d9b343;font-size:20px"></div></section>
+<div class="modal" id="view"><button class="x">✕</button><div class="polaroid" id="big"></div></div>
+<div class="modal" id="story"><div id="bars"></div><button class="x">✕</button><div class="ph" id="slide"></div><div id="cap"></div></div>
+<button id="mute">🔊</button>
+</div>
+<script>
+// ===== عدّل من هنا =====
+const PASSWORD="2110";
+const START=new Date(2025,9,21,2,0,0); // الشهر بيبدأ من 0
+const SIGN=""; // توقيعك أو اليوزر
+const CAPTIONS=["اول مرة جبتلك ورد","اول خروجة سوا","ضحكتك اللي بتنسيني كل حاجة","يوم الشتا ده","قهوتنا","صورة مش بتتنسي","بداية الحكاية كلها","احنا سوا"];
+const LETTER=["مش عارف ابدأ منين، بس اللي متأكد منه إن السنة دي كانت احلى بوجودك.","كل يوم معاكي بيعدي أخف وأحلى، وكل ضحكة منك بتفكرني إن الدنيا لسه بخير.","ودي هديتي ليكي: كل اللي بينا السنة دي متجمع هنا. كل سنة وانتي معايا."];
+// =======================
+const $=s=>document.querySelector(s), screens=[...document.querySelectorAll('section')];
+let cur=0, typed=false, timer;
+const photo=i=>`♥<img src="images/${i+1}.jpg" alt="" onerror="this.remove()">`;
+const music=new Audio('music.mp3'); music.loop=true;
+function show(n){screens[cur].classList.remove('on');screens[cur=n].classList.add('on');if(n===1&&!typed)type()}
+document.querySelectorAll('.next').forEach(b=>b.onclick=()=>show(cur+1));
+$('#pass').oninput=e=>{
+  const v=e.target.value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+  if(v.length<4)return;
+  if(v===PASSWORD){e.target.blur();music.play().then(()=>$('#mute').style.display='block').catch(()=>{});show(1)}
+  else{e.target.value='';const g=$('#gate');g.classList.remove('shake');void g.offsetWidth;g.classList.add('shake')}
+};
+$('#mute').onclick=()=>{music.muted=!music.muted;$('#mute').textContent=music.muted?'🔇':'🔊'};
+async function type(){typed=true;for(const t of LETTER){const p=$('#letter').appendChild(document.createElement('p'));for(const c of t){p.textContent+=c;await new Promise(r=>setTimeout(r,45))}}}
+[[130,75],[107,128],[153,128],[82,205],[130,188],[178,205],[95,262],[168,262]].forEach(([x,y],i)=>{
+  const b=$('#tree').appendChild(document.createElement('button'));
+  b.className='orn';b.textContent='♥';b.ariaLabel='صورة '+(i+1);b.style.cssText=`left:${x/2.6}%;top:${y/3.6}%`;
+  b.onclick=()=>{$('#big').innerHTML=`<div class="ph">${photo(i)}</div>${CAPTIONS[i]}`;$('#view').classList.add('on')};
+});
+$('#stack').innerHTML=CAPTIONS.map((c,i)=>`<div class="polaroid"><div class="ph">${photo(i)}</div>${c}</div>`).join('');
+const ar=n=>n.toLocaleString('ar-EG',{useGrouping:false});
+function tick(){const s=Math.max(0,Math.floor((Date.now()-START)/1000));
+  $('#count').innerHTML=[[s/86400,'يوم'],[s/3600%24,'ساعة'],[s/60%60,'دقيقة'],[s%60,'ثانية']].map(([v,l])=>`<div><b>${ar(Math.floor(v))}</b>${l}</div>`).join('')}
+tick();setInterval(tick,1000);
+$('#sign').textContent=SIGN;
+let at=0;
+function slide(i){clearTimeout(timer);if(i>=CAPTIONS.length)return close();at=Math.max(0,i);
+  $('#slide').innerHTML=photo(at);$('#cap').textContent=CAPTIONS[at];
+  $('#bars').innerHTML=CAPTIONS.map((_,k)=>`<i class="${k<=at?'on':''}"></i>`).join('');
+  timer=setTimeout(()=>slide(at+1),3000)}
+function close(){clearTimeout(timer);document.querySelectorAll('.modal').forEach(m=>m.classList.remove('on'))}
+document.querySelectorAll('.x').forEach(b=>b.onclick=close);
+$('#go').onclick=()=>{$('#story').classList.add('on');slide(0)};
+$('#story').onclick=e=>{if(e.target.closest('.x'))return;slide(at+(e.clientX<innerWidth/2?1:-1))};
+const c=$('#snow'),g=c.getContext('2d');
+const flakes=Array.from({length:60},()=>({x:Math.random(),y:Math.random(),r:Math.random()*2+.5}));
+(function snow(){c.width=c.clientWidth;c.height=c.clientHeight;g.fillStyle='#fff9';
+  for(const f of flakes){f.y=(f.y+f.r/2000)%1;g.beginPath();g.arc(f.x*c.width,f.y*c.height,f.r,0,7);g.fill()}
+  requestAnimationFrame(snow)})();
+</script></body></html>
